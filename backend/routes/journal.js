@@ -55,7 +55,7 @@ router.post('/', async (req, res) => {
       userId: userObjectId,
       date: entryDate,
       content: content || '',
-      images: images || [],
+      images: images || [], // Storing base64 images in Mongo makes documents and requests very large, better to store only image URLs or limit image size.
       updatedAt: new Date(),
     };
 
